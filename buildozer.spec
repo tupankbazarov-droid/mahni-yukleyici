@@ -5,7 +5,7 @@ package.domain = org.mahni
 source.dir = .
 source.include_exts = py
 version = 0.1
-requirements = python3,kivy,yt-dlp,certifi,openssl,android
+requirements = python3,kivy,yt_dlp,certifi,openssl,android,charset_normalizer==3.4.4
 orientation = portrait
 android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.api = 33

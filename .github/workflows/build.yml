@@ -33,7 +33,10 @@ jobs:
           unzip -q /tmp/tools.zip -d "$SDK"
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
           "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;37.0.0" "platforms;android-33"
-
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Build APK
         run: |
           buildozer -v android debug > build.log 2>&1 || { grep -iE "error|failed" build.log | tail -n 30; echo "------"; tail -n 40 build.log; exit 1; }

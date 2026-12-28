@@ -35,7 +35,8 @@ jobs:
           "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;37.0.0" "platforms;android-33"
 
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          buildozer -v android debug > build.log 2>&1 || { grep -iE "error|failed" build.log | tail -n 30; echo "------"; tail -n 40 build.log; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
